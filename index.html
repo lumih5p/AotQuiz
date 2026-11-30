@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Τα Αρχεία των Τειχών — Βιβλιοθηκική αποστολή</title>
+<style>
+:root{--ink:#17212b;--paper:#f4efe4;--red:#a63d35;--gold:#d4a84f;--blue:#314d61;--muted:#66727a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(130deg,#17212b,#314d61);color:#fff;padding:3rem 1.25rem 2.5rem;text-align:center;border-bottom:7px solid var(--gold)}
+header .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:#f0d99f}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,4rem);line-height:1.05;margin:.6rem auto;max-width:850px}
+header p{max-width:680px;margin:1rem auto;color:#e8edf0}
+main{max-width:1000px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.panel{background:#fffdf8;border:1px solid #ded5c4;border-radius:16px;padding:1.2rem;margin:1rem 0;box-shadow:0 6px 20px #17212b0c}
+.intro{display:grid;grid-template-columns:1.3fr .7fr;gap:1rem;align-items:center}
+.stamp{border:2px dashed var(--red);color:var(--red);padding:1rem;text-align:center;border-radius:12px;font-weight:800;transform:rotate(2deg)}
+h2{font-family:Georgia,serif;color:var(--blue);margin:.1rem 0 .6rem}
+h3{margin:.2rem 0 .4rem;color:var(--blue)}
+.small{color:var(--muted);font-size:.92rem}
+.progress-wrap{height:12px;background:#e8e1d5;border-radius:99px;overflow:hidden;margin:.6rem 0}
+#progress{height:100%;width:0;background:var(--red);transition:width .3s}
+.missions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.mission{display:flex;flex-direction:column;min-height:100%;border-top:5px solid var(--gold)}
+.mission .number{font-size:.78rem;letter-spacing:.1em;color:var(--red);font-weight:800}
+.clue{background:#f1eee7;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:.7rem 0}
+label{display:block;font-weight:650;margin:.7rem 0 .3rem}
+input[type=text],select{width:100%;padding:.75rem;border:1px solid #b9b2a5;border-radius:9px;font:inherit;background:white}
+button{border:0;border-radius:9px;padding:.72rem 1rem;background:var(--blue);color:white;font:inherit;font-weight:700;cursor:pointer;margin-top:.7rem}
+button:hover{filter:brightness(1.12)}button:focus,input:focus,select:focus{outline:3px solid #d4a84f;outline-offset:2px}
+button.secondary{background:#e8e1d5;color:var(--ink)}
+.feedback{min-height:1.5rem;font-weight:650;margin:.4rem 0 0}
+.done{border-color:#63836b;background:#f4faf3}
+.final{background:#17212b;color:white}.final h2{color:#f0d99f}
+.final p{color:#e8edf0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1rem}
+@media(max-width:700px){.intro,.missions{grid-template-columns:1fr}.stamp{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Βιβλιοθήκη · παιχνίδι εξερεύνησης & φιλαναγνωσίας</div>
+  <h1>Τα Αρχεία των Τειχών</h1>
+  <p>Μια αποστολή ανάγνωσης εμπνευσμένη από το <em>Attack on Titan</em>: αναζητούμε στοιχεία, ξεχωρίζουμε την προπαγάνδα από την ιστορική αλήθεια και συζητάμε πώς η εξουσία επηρεάζει τις ζωές των ανθρώπων.</p>
+</header>
+<main>
+<section class="panel intro">
+ <div><h2>Η αποστολή σου</h2>
+ <p>Στη βιβλιοθήκη έχουν διασκορπιστεί τέσσερις φάκελοι. Κάθε φάκελος σε οδηγεί σε ένα διαφορετικό ράφι ή σημείο ανάγνωσης. Λύσε τις μικρές δοκιμασίες και συγκέντρωσε τα τέσσερα γράμματα για να ανοίξεις το τελικό αρχείο.</p>
+ <p class="small"><strong>Για τον/την εμψυχωτή/τρια:</strong> τοποθέτησε τις κάρτες στους αντίστοιχους χώρους (π.χ. λογοτεχνία, ιστορία, κόμικς, εφημερίδες). Οι τοποθεσίες είναι ενδεικτικές και αλλάζουν εύκολα.</p></div>
+ <div class="stamp">ΑΠΟΡΡΗΤΟ<br>ΑΡΧΕΙΟ 04<br><span style="font-size:.75rem">ΜΟΝΟ ΓΙΑ ΑΝΑΓΝΩΣΤΕΣ</span></div>
+</section>
+<section class="panel" aria-live="polite">
+ <strong>Πρόοδος αποστολής</strong>
+ <div class="progress-wrap"><div id="progress"></div></div>
+ <span id="progressText">0 από 4 φάκελοι ολοκληρώθηκαν</span>
+</section>
+<div class="missions">
+ <section class="panel mission" id="m1">
+  <div class="number">ΦΑΚΕΛΟΣ 01 · ΣΤΑΣΗ: ΚΟΜΙΚΣ / MANGA</div>
+  <h3>Ποιος αφηγείται την ιστορία;</h3>
+  <p>Στο <em>Attack on Titan</em>, οι αναγνώστες γνωρίζουν τον κόσμο μέσα από συγκεκριμένους χαρακτήρες και τις πληροφορίες που έχουν στη διάθεσή τους.</p>
+  <div class="clue">Στοιχείο: Μια αφήγηση δεν είναι απαραίτητα ολόκληρη η αλήθεια. Ρώτησε: «Τι γνωρίζει ο χαρακτήρας; Τι αγνοεί;»</div>
+  <label for="a1">Ποια ερώτηση βοηθά να ελέγξουμε μια αφήγηση;</label>
+  <select id="a1"><option value="">Διάλεξε απάντηση…</option><option>Ποιος μιλά και τι μπορεί να μην γνωρίζει;</option><option>Ποιος χαρακτήρας είναι ο πιο δυνατός;</option><option>Πόσες σελίδες έχει το βιβλίο;</option></select>
+  <button onclick="check(1,'Ποιος μιλά και τι μπορεί να μην γνωρίζει;')">Έλεγχος φακέλου</button><p class="feedback" id="f1"></p>
+ </section>
+ <section class="panel mission" id="m2">
+  <div class="number">ΦΑΚΕΛΟΣ 02 · ΣΤΑΣΗ: ΙΣΤΟΡΙΑ</div>
+  <h3>Προπαγάνδα ή τεκμήριο;</h3>
+  <p>Στην ιστορία, αυταρχικά και ολοκληρωτικά καθεστώτα —όπως το ναζιστικό καθεστώς— χρησιμοποίησαν προπαγάνδα, λογοκρισία και διώξεις για να ελέγξουν την κοινωνία.</p>
+  <div class="clue">Στοιχείο: Η προπαγάνδα προσπαθεί να κατευθύνει τη σκέψη και τα συναισθήματα. Ένα ιστορικό τεκμήριο χρειάζεται έλεγχο προέλευσης και διασταύρωση.</div>
+  <label for="a2">Ποια είναι η πιο αξιόπιστη πρακτική;</label>
+  <select id="a2"><option value="">Διάλεξε απάντηση…</option><option>Να πιστεύω ένα μήνυμα επειδή επαναλαμβάνεται.</option><option>Να ελέγχω δημιουργό, σκοπό, ημερομηνία και άλλες πηγές.</option><option>Να θεωρώ κάθε εικόνα απόδειξη.</option></select>
+  <button onclick="check(2,'Να ελέγχω δημιουργό, σκοπό, ημερομηνία και άλλες πηγές.')">Έλεγχος φακέλου</button><p class="feedback" id="f2"></p>
+ </section>
+ <section class="panel mission" id="m3">
+  <div class="number">ΦΑΚΕΛΟΣ 03 · ΣΤΑΣΗ: ΚΟΙΝΩΝΙΚΕΣ ΕΠΙΣΤΗΜΕΣ</div>
+  <h3>Ποιος ορίζει τον «εχθρό»;</h3>
+  <p>Στο έργο, η ταυτότητα, ο φόβος και η σύγκρουση συνδέονται με την πολιτική εξουσία. Στον πραγματικό κόσμο, η στοχοποίηση ολόκληρων ομάδων είναι επικίνδυνη.</p>
+  <div class="clue">Στοιχείο: Η συλλογική ενοχοποίηση και η απανθρωποποίηση χρησιμοποιούνται συχνά για να δικαιολογηθούν διακρίσεις και βία.</div>
+  <label for="a3">Ποια σκέψη αμφισβητεί καλύτερα ένα τέτοιο μήνυμα;</label>
+  <select id="a3"><option value="">Διάλεξε απάντηση…</option><option>«Όλοι όσοι ανήκουν σε μια ομάδα είναι ίδιοι».</option><option>«Ας εξετάσουμε τις πράξεις, τα στοιχεία και τις διαφορετικές φωνές».</option><option>«Αν το λέει η εξουσία, είναι σωστό».</option></select>
+  <button onclick="check(3,'«Ας εξετάσουμε τις πράξεις, τα στοιχεία και τις διαφορετικές φωνές».')">Έλεγχος φακέλου</button><p class="feedback" id="f3"></p>
+ </section>
+ <section class="panel mission" id="m4">
+  <div class="number">ΦΑΚΕΛΟΣ 04 · ΣΤΑΣΗ: ΑΝΑΓΝΩΣΤΗΡΙΟ</div>
+  <h3>Διάβασε πίσω από τις εικόνες</h3>
+  <p>Διάλεξε μια σκηνή ή ένα κεφάλαιο που θυμάσαι. Σκέψου πώς το κάδρο, οι σιωπές και οι αντιδράσεις των χαρακτήρων επηρεάζουν τον αναγνώστη.</p>
+  <div class="clue">Στοιχείο: Η κριτική ανάγνωση δεν ζητά μία «σωστή» γνώμη· ζητά επιχειρήματα που στηρίζονται στο κείμενο.</div>
+  <label for="a4">Συμπλήρωσε μία λέξη-κλειδί που θα χρησιμοποιήσεις στη συζήτηση:</label>
+  <input id="a4" type="text" maxlength="40" placeholder="π.χ. φόβος, ελευθερία, μνήμη">
+  <button onclick="checkText()">Καταχώριση φακέλου</button><p class="feedback" id="f4"></p>
+ </section>
+</div>
+<section class="panel final" id="final" hidden>
+ <h2>Το αρχείο άνοιξε!</h2>
+ <p>Ολοκλήρωσες την εξερεύνηση. Το τελευταίο στοιχείο δεν είναι ένας κωδικός, αλλά μια πρόσκληση για συζήτηση:</p>
+ <p><strong>Πώς μπορεί μια κοινωνία να προστατεύεται από την προπαγάνδα, τον ρατσισμό και την κατάχρηση εξουσίας;</strong></p>
+ <p>Μοιράσου μια σκέψη και στήριξέ την με ένα παράδειγμα από το manga ή από ιστορική πηγή.</p>
+ <button class="secondary" onclick="window.print()">Εκτύπωση αποστολής / αναστοχασμού</button>
+</section>
+<section class="panel">
+ <h2>Κύκλος συζήτησης</h2>
+ <ol>
+  <li>Πότε ένας φόβος γίνεται εργαλείο πολιτικού ελέγχου;</li>
+  <li>Πώς ξεχωρίζουμε την αναπαράσταση ενός ολοκληρωτικού καθεστώτος από την εξιδανίκευσή του;</li>
+  <li>Γιατί είναι σημαντικό να ακούμε περισσότερες από μία οπτικές;</li>
+  <li>Ποιο βιβλίο, κόμικ ή ιστορική πηγή θα πρότεινες σε κάποιον που θέλει να εξερευνήσει αυτά τα θέματα;</li>
+ </ol>
+ <p class="small"><strong>Σημείωση περιεχομένου:</strong> Η δράση προσεγγίζει τον ναζισμό και την πολιτική βία κριτικά και ιστορικά, χωρίς αναπαραγωγή ναζιστικών συμβόλων ή εξύμνηση ολοκληρωτικών ιδεολογιών. Για μικρότερες ηλικίες, προσαρμόστε τις αναφορές και συζητήστε τες με παιδαγωγική υποστήριξη.</p>
+</section>
+</main>
+<footer>Μια δραστηριότητα φιλαναγνωσίας και κριτικού γραμματισμού · Προσαρμόζεται σε κάθε βιβλιοθήκη</footer>
+<script>
+const completed=new Set();
+function update(){
+ const n=completed.size;
+ document.getElementById('progress').style.width=(n*25)+'%';
+ document.getElementById('progressText').textContent=n+' από 4 φάκελοι ολοκληρώθηκαν';
+ if(n===4) document.getElementById('final').hidden=false;
+}
+function check(num,answer){
+ const value=document.getElementById('a'+num).value;
+ const feedback=document.getElementById('f'+num);
+ if(value===answer){
+  feedback.textContent='✓ Σωστά! Κράτησε το στοιχείο και προχώρησε.';
+  feedback.style.color='#356b43';
+  document.getElementById('m'+num).classList.add('done');
+  completed.add(num);update();
+ }else{
+  feedback.textContent='Δοκίμασε ξανά. Ξαναδιάβασε το στοιχείο του φακέλου.';
+  feedback.style.color='#a63d35';
+ }
+}
+function checkText(){
+ const value=document.getElementById('a4').value.trim();
+ const feedback=document.getElementById('f4');
+ if(value.length<2){feedback.textContent='Γράψε τουλάχιστον δύο χαρακτήρες.';feedback.style.color='#a63d35';return;}
+ feedback.textContent='✓ Καταχωρίστηκε! Εξήγησε στην ομάδα γιατί διάλεξες αυτή τη λέξη.';
+ feedback.style.color='#356b43';
+ document.getElementById('m4').classList.add('done');completed.add(4);update();
+}
+</script>
+</body>
+</html>
